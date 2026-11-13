@@ -5,7 +5,10 @@
 [Implementação, permissões, testes, migração/rollback e matriz de todo o planejamento](ACESSO_OPERACIONAL_2026-11-13.md).
 A lacuna de contas individuais/área da equipe foi corrigida: recepção, oftalmo e
 opto usam o código operacional real no demo, com RBAC por ação/local/caso.
-Ativação institucional permanece desligada até migração 0011 e homologação.
+Ativação produtiva posteriormente autorizada em 13/11: revisões 0010/0011
+aplicadas, backup cifrado/restaurado e flag operacional habilitada em produção.
+[Evidências, contas reais, homologações e reversão](ATIVACAO_ACESSO_OPERACIONAL_2026-11-13.md).
+O recurso habilitado não cria identidades, competências ou atribuições por si só.
 Conformidade global **PARCIAL**: documento clínico final/etiqueta, analytics
 completo, evolução nas consumidoras e aceites institucionais ainda pendentes.
 Os relatos de ausência de login operacional nas seções anteriores são históricos.

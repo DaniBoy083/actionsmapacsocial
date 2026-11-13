@@ -1,5 +1,12 @@
 # Acesso individual dos profissionais — 13/11/2026
 
+> **Operação posterior autorizada:** após esta entrega de código, o responsável
+> solicitou “aplique as migrações e faça tudo”. As revisões 0010/0011 foram
+> aplicadas em produção e o acesso operacional foi habilitado.
+> [Ativação, evidências, contas reais e reversão](ATIVACAO_ACESSO_OPERACIONAL_2026-11-13.md).
+> As referências abaixo à ausência de migração/deploy descrevem a entrega inicial;
+> o padrão do código continua desligado e não equivale à configuração produtiva.
+
 ## Diagnóstico e autorização desta etapa
 
 O cadastro anterior mantinha profissionais, atribuições e designações clínicas,

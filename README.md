@@ -9,8 +9,13 @@ restrições no backend por ação/local/atendimento. Gestão em Profissionais �
 **Acesso**, com confirmação de senha institucional, reset e revogação. No demo,
 abra **http://localhost:3000/acesso** quando iniciado na porta 3000.
 [Operação, segurança, migração 0011, testes e conferência de todo o planejamento](docs/ACESSO_OPERACIONAL_2026-11-13.md).
-`OPERATIONAL_ACCESS_ENABLED=false` permanece o padrão fora do demo; ativação real
-exige migração e liberação próprias. Sem deploy ou alteração de AC Auth/AC Core.
+`OPERATIONAL_ACCESS_ENABLED=false` permanece o padrão do código; ativação real
+exige migração e liberação próprias. **Ativação posterior autorizada em 13/11:**
+migrações 0010/0011 aplicadas ao schema produtivo, com backup cifrado/restauração
+isolada, e flag habilitada somente em produção. A gestão das contas fica em
+Profissionais → Acesso; criar conta não atribui ação/local/caso.
+[Evidências, acesso real, provisionamento e reversão](docs/ATIVACAO_ACESSO_OPERACIONAL_2026-11-13.md).
+AC Auth/AC Core e suas credenciais não foram alterados.
 
 **13/11/2026 — Demonstração local:** `npm.cmd run demo` inicia frontend e backend
 com banco descartável, três ações e 12 pessoas fictícias, sem credenciais

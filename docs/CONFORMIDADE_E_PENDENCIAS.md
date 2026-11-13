@@ -1,5 +1,10 @@
 # Verificação de conformidade e próximos incrementos
 
+**Ativação posterior autorizada em 13/11/2026:** migrações 0010/0011 aplicadas e
+acesso operacional habilitado em produção, preservando os registros anteriores.
+[Evidências, provisionamento real, testes e reversão](ATIVACAO_ACESSO_OPERACIONAL_2026-11-13.md).
+A ativação não representa conclusão do MVP ou homologação clínica integral.
+
 **Revisão posterior em 13/11/2026:** [contas e área operacional implementadas,
 matriz completa dos planos e limites de homologação](ACESSO_OPERACIONAL_2026-11-13.md).
 A nova etapa corrige AM-06 no código e na demo; não transforma ficha final,
