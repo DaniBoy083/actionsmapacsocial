@@ -7,7 +7,7 @@ import {
 } from "./action-fixtures";
 
 async function login(page: Page, admin = false) {
-  await page.goto("/login");
+  await page.goto("/login/restricted");
   await page
     .getByLabel("E-mail", { exact: true })
     .fill(admin ? "admin@example.invalid" : "test@example.invalid");
@@ -20,7 +20,7 @@ async function login(page: Page, admin = false) {
 test("login recusado informa credenciais inválidas sem alegar sessão expirada", async ({
   page,
 }) => {
-  await page.goto("/login");
+  await page.goto("/login/restricted");
   await page.getByLabel("E-mail", { exact: true }).fill("test@example.invalid");
   await page
     .getByLabel("Senha", { exact: true })
@@ -28,7 +28,7 @@ test("login recusado informa credenciais inválidas sem alegar sessão expirada"
   await page.getByRole("button", { name: "Acessar plataforma" }).click();
   await expect(
     page
-      .getByRole("region", { name: "Entrar na plataforma" })
+      .getByRole("region", { name: "Acesso restrito" })
       .getByRole("alert"),
   ).toHaveText("Não foi possível entrar com essas credenciais.");
   await expect(
@@ -38,9 +38,19 @@ test("login recusado informa credenciais inválidas sem alegar sessão expirada"
 
 test("acessibilidade automatizada do login, painel e modal", async ({
   page,
-}) => {
+}, testInfo) => {
   await page.goto("/login");
   let result = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
+    .analyze();
+  expect(result.violations).toEqual([]);
+  await page.screenshot({
+    path: `artifacts/login-operacional-${testInfo.project.name}.png`,
+    fullPage: true,
+  });
+  await page.getByRole("link", { name: "Acesso restrito", exact: true }).click();
+  await expect(page).toHaveURL(/\/login\/restricted$/);
+  result = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
     .analyze();
   expect(result.violations).toEqual([]);
@@ -74,13 +84,13 @@ test("acesso institucional e página não encontrada", async ({
   page,
 }, testInfo) => {
   await page.goto("/acoes");
-  await expect(page).toHaveURL(/login/);
+  await expect(page).toHaveURL(/\/login\/restricted$/);
   await expect(page.getByRole("textbox")).toHaveCount(2);
   await expect(page.getByRole("combobox")).toHaveCount(0);
   await page.getByRole("button", { name: "Acessar plataforma" }).click();
   await expect(page.getByText("Informe um e-mail válido.")).toBeVisible();
   await page.screenshot({
-    path: `artifacts/login-${testInfo.project.name}.png`,
+    path: `artifacts/login-restrito-${testInfo.project.name}.png`,
     fullPage: true,
   });
   await page.goto("/endereco-inexistente");
@@ -158,6 +168,8 @@ test("cadastrar, editar, registrar beneficiário e arquivar ação com vários l
 
 test("Administração não acessa diagnóstico técnico", async ({ page }) => {
   await login(page, true);
+  await page.goto("/");
+  await expect(page).toHaveURL(/\/dashboard$/);
   await page.goto("/tecnologia/conexao");
   await expect(
     page.getByText(

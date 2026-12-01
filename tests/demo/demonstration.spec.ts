@@ -5,7 +5,7 @@ import { execFileSync } from "node:child_process";
 test("apresentação sintética, acesso restrito e segunda via identificada", async ({
   page,
 }, testInfo) => {
-  await page.goto("/login");
+  await page.goto("/login/restricted");
   await expect(
     page.getByText("Demonstração · dados fictícios", { exact: true }),
   ).toBeVisible();
@@ -97,6 +97,6 @@ test("apresentação sintética, acesso restrito e segunda via identificada", as
   await page.emulateMedia({ media: "screen" });
   await page.getByRole("button", { name: "Fechar", exact: true }).click();
   await page.getByRole("button", { name: "Sair", exact: true }).click();
-  await expect(page).toHaveURL(/login/);
+  await expect(page).toHaveURL(/\/login\/restricted$/);
   expect((await page.request.get("/api/backend/acoes")).status()).toBe(401);
 });

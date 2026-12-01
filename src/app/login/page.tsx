@@ -1,65 +1,41 @@
 "use client";
+
 import Image from "next/image";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import {
-  Alert,
-  Button,
-  IconButton,
-  InputAdornment,
-  TextField,
-} from "@mui/material";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
-import { FiEye, FiEyeOff, FiLock, FiMail, FiShield } from "react-icons/fi";
-import { api, errorMessage } from "@/lib/api";
-const schema = z.object({
-  identifier: z.email("Informe um e-mail válido."),
-  password: z.string().min(1, "Informe sua senha.").max(1024),
-});
-export default function LoginPage() {
-  const router = useRouter();
-  const [visible, setVisible] = useState(false);
-  const [error, setError] = useState("");
-  const context = useQuery({
-    queryKey: ["auth-context"],
-    queryFn: async () =>
-      (
-        await api.get<{ demonstracao: boolean; acesso_operacional: boolean }>(
-          "/auth/context",
-        )
-      ).data,
-    retry: false,
-    staleTime: 0,
-  });
-  const demo = context.data?.demonstracao === true;
-  const {
-    register,
-    handleSubmit,
-    setValue,
-    formState: { errors, isSubmitting },
-  } = useForm<z.infer<typeof schema>>({ resolver: zodResolver(schema) });
-  async function submit(data: z.infer<typeof schema>) {
-    setError("");
+import { Alert, Button, TextField } from "@mui/material";
+import { errorMessage } from "@/lib/api";
+import { auth } from "@/lib/auth";
+import { authContext, signIn } from "@/lib/auth-client";
+
+export default function OperationalLogin() {
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+  const [failure, setFailure] = useState("");
+  const [busy, setBusy] = useState(false);
+  const context = useQuery(authContext);
+  async function login(event: React.FormEvent) {
+    event.preventDefault();
+    if (busy || !context.data?.acesso_operacional) return;
+    setBusy(true);
+    setFailure("");
     try {
-      await api.post("/auth/login", data);
-      router.replace("/dashboard");
-      router.refresh();
+      await signIn("operational", {
+        identifier: username,
+        password,
+      });
     } catch (error) {
-      setError(errorMessage(error));
+      setFailure(errorMessage(error));
+      setBusy(false);
     }
   }
   return (
     <main id="conteudo" tabIndex={-1} className="login-scene">
       <div className="login-stack">
-        <div className="eyebrow">
-          {demo ? "Demonstração local" : "Acesso institucional"} | AC Actions
-          Map
-        </div>
-        <section className="login-card" aria-labelledby="login-title">
+        <section
+          className="login-card"
+          aria-labelledby="operational-login-title"
+        >
           <Image
             className="brand-image"
             src="/logo-ac-social.png"
@@ -69,34 +45,32 @@ export default function LoginPage() {
             height={80}
             priority
           />
-          <h1 id="login-title">Entrar na plataforma</h1>
+          <h1 id="operational-login-title">Acesso da equipe da ação</h1>
           <p>
-            {demo
-              ? "Explore a aplicação com dados fictícios e descartáveis."
-              : "Use seu e-mail institucional e sua senha para continuar."}
+            Oftalmologista, optometrista e recepção entram com seu usuário
+            individual do Actions Map.
           </p>
-          {demo && (
+          {context.data?.demonstracao && (
             <Alert severity="warning" sx={{ mb: 2, textAlign: "left" }}>
               <strong>Demonstração · dados fictícios</strong>
               <p>
-                Use somente dados sintéticos. Reiniciar restaura os exemplos.
-                Nenhum atendimento real deve ser registrado.
+                Use somente dados sintéticos. Os botões preenchem credenciais de
+                exemplo.
               </p>
               <div className="demo-accesses">
                 {[
-                  ["Administração", "admin@demo.invalid"],
-                  ["Tecnologia", "tecnologia@demo.invalid"],
-                ].map(([label, email]) => (
+                  ["Oftalmologista", "oftalmo.demo"],
+                  ["Optometrista", "opto.demo"],
+                  ["Recepção", "recepcao.demo"],
+                ].map(([label, user]) => (
                   <Button
-                    key={email}
+                    key={user}
                     type="button"
                     variant="outlined"
                     onClick={() => {
-                      setValue("identifier", email, { shouldValidate: true });
-                      setValue("password", "Demonstracao-local-2026!", {
-                        shouldValidate: true,
-                      });
-                      setError("");
+                      setUsername(user);
+                      setPassword("Demonstracao-local-2026!");
+                      setFailure("");
                     }}
                   >
                     Preencher acesso de {label}
@@ -105,91 +79,67 @@ export default function LoginPage() {
               </div>
             </Alert>
           )}
-          {context.data?.acesso_operacional && (
-            <Button
-              component={Link}
-              href="/acesso"
-              variant="outlined"
-              fullWidth
-              sx={{ mb: 2 }}
-            >
-              Acessos de Oftalmologista, Optometrista e Recepção
-            </Button>
+          {context.data && !context.data.acesso_operacional && (
+            <Alert role="status" severity="info" sx={{ mb: 2 }}>
+              O acesso operacional aguarda liberação da equipe responsável.
+            </Alert>
           )}
-          <form onSubmit={handleSubmit(submit)} noValidate>
+          {context.isError && (
+            <Alert severity="error" sx={{ mb: 2 }}>
+              Não foi possível verificar a disponibilidade do acesso
+              operacional.
+              <Button type="button" onClick={() => void context.refetch()}>
+                Tentar novamente
+              </Button>
+            </Alert>
+          )}
+          <form method="post" onSubmit={login} aria-busy={busy}>
             <div className="login-fields">
               <TextField
-                label="E-mail"
-                type="email"
+                id="operational-username"
+                name="username"
+                label="Usuário do Actions Map"
                 autoComplete="username"
-                {...register("identifier")}
-                error={!!errors.identifier}
-                helperText={errors.identifier?.message}
-                slotProps={{
-                  input: {
-                    startAdornment: (
-                      <InputAdornment position="start">
-                        <FiMail />
-                      </InputAdornment>
-                    ),
-                  },
-                }}
+                required
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+                slotProps={{ htmlInput: { maxLength: 80 } }}
               />
               <TextField
+                id="operational-password"
+                name="password"
                 label="Senha"
-                type={visible ? "text" : "password"}
+                type="password"
                 autoComplete="current-password"
-                {...register("password")}
-                error={!!errors.password}
-                helperText={errors.password?.message}
-                slotProps={{
-                  input: {
-                    startAdornment: (
-                      <InputAdornment position="start">
-                        <FiLock />
-                      </InputAdornment>
-                    ),
-                    endAdornment: (
-                      <InputAdornment position="end">
-                        <IconButton
-                          type="button"
-                          aria-label={
-                            visible ? "Ocultar senha" : "Mostrar senha"
-                          }
-                          onClick={() => setVisible(!visible)}
-                        >
-                          {visible ? <FiEyeOff /> : <FiEye />}
-                        </IconButton>
-                      </InputAdornment>
-                    ),
-                  },
-                }}
+                required
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                slotProps={{ htmlInput: { maxLength: 128 } }}
               />
             </div>
-            {error && (
-              <Alert severity="error" sx={{ mb: 2, textAlign: "left" }}>
-                {error}
+            {failure && (
+              <Alert severity="error" sx={{ mb: 2 }}>
+                {failure}
               </Alert>
             )}
             <Button
               type="submit"
               variant="contained"
               fullWidth
-              disabled={isSubmitting}
+              disabled={busy || !context.data?.acesso_operacional}
             >
-              {isSubmitting ? "Verificando acesso…" : "Acessar plataforma"}
+              {busy || context.isPending
+                ? "Verificando acesso…"
+                : "Entrar na minha ação"}
             </Button>
           </form>
-          <div className="support-box">
-            <strong>
-              <FiShield style={{ display: "inline", marginRight: 6 }} />
-              Suporte de acesso
-            </strong>
-            <p>
-              Precisa de suporte? Fale com a equipe administrativa da AC Social
-              para liberar ou atualizar seu acesso.
-            </p>
-          </div>
+          <a className="login-switch" href={auth.institutional.loginPage}>
+            Acesso restrito
+          </a>
+          <p>
+            Seu acesso e as ações disponíveis são definidos pela Administração.
+            Solicite suporte para criação ou redefinição da senha.
+          </p>
         </section>
       </div>
     </main>

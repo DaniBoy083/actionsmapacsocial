@@ -15,7 +15,7 @@ async function expectNoPageOverflow(page: Page) {
 
 test("atalho, rótulos e diálogo funcionam com teclado", async ({ page }) => {
   await page.goto("/login");
-  await expect(page).toHaveTitle("Acesso institucional | AC Actions Map");
+  await expect(page).toHaveTitle("Acesso da equipe | AC Actions Map");
 
   await page.keyboard.press("Tab");
   await expect(
@@ -24,7 +24,13 @@ test("atalho, rótulos e diálogo funcionam com teclado", async ({ page }) => {
   await page.keyboard.press("Enter");
   await expect(page.getByRole("main")).toBeFocused();
   await page.keyboard.press("Tab");
-  await expect(page.getByLabel("E-mail", { exact: true })).toBeFocused();
+  await expect(page.getByRole("textbox", { name: "Usuário do Actions Map" })).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(page.getByLabel(/^Senha/)).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("link", { name: "Acesso restrito", exact: true })).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveTitle("Acesso restrito | AC Actions Map");
 
   const trigger = page.getByRole("button", { name: "Acessibilidade" });
   await trigger.focus();
@@ -85,6 +91,9 @@ test("preferências persistem entre telas e permitem ampliação em 320 px", asy
   await expect(page.locator("html")).toHaveAttribute("data-a11y-links", "");
   await expect(trigger).toHaveCSS("transition-duration", "0s");
 
+  await page.getByRole("link", { name: "Acesso restrito", exact: true }).click();
+  await expect(page).toHaveTitle("Acesso restrito | AC Actions Map");
+  await expectNoPageOverflow(page);
   await page.getByLabel("E-mail", { exact: true }).fill("test@example.invalid");
   await page.getByLabel("Senha", { exact: true }).fill("Somente-teste-2026");
   await page.getByRole("button", { name: "Acessar plataforma" }).click();
@@ -123,6 +132,7 @@ test("preferências funcionam sem gravar no navegador", async ({ page }) => {
     };
   });
   await page.goto("/acesso");
+  await expect(page).toHaveURL(/\/login$/);
   await expect(page).toHaveTitle("Acesso da equipe | AC Actions Map");
   await page.getByRole("button", { name: "Acessibilidade" }).click();
   const dialog = page.getByRole("dialog", { name: "Acessibilidade" });

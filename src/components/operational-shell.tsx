@@ -2,11 +2,10 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { Alert, Button } from "@mui/material";
-import { api, errorMessage, type Session } from "@/lib/api";
+import { errorMessage, type Session } from "@/lib/api";
+import { signOut } from "@/lib/auth-client";
 import { SessionContext } from "./session-context";
 
 export function OperationalShell({
@@ -16,8 +15,6 @@ export function OperationalShell({
   session: Session;
   children: React.ReactNode;
 }) {
-  const router = useRouter();
-  const queries = useQueryClient();
   const [failure, setFailure] = useState("");
   const [busy, setBusy] = useState(false);
   const category =
@@ -29,14 +26,7 @@ export function OperationalShell({
   async function logout() {
     setBusy(true);
     try {
-      await api.post(
-        "/operacao/auth/logout",
-        {},
-        { headers: { "X-CSRF-Token": session.csrf_token } },
-      );
-      queries.clear();
-      router.replace("/acesso");
-      router.refresh();
+      await signOut("operational", session.csrf_token);
     } catch (error) {
       setFailure(errorMessage(error));
       setBusy(false);

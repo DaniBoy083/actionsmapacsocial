@@ -49,7 +49,7 @@ export default function GlobalError({
             Tentar novamente
           </button>
           <p>
-            <a href="/login">Voltar ao acesso institucional</a>
+            <a href="/login">Voltar ao login das ações</a>
           </p>
         </main>
         <AccessibilityControls />

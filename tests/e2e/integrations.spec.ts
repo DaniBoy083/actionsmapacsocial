@@ -20,7 +20,7 @@ test("Tecnologia cria, copia, rotaciona e revoga token de leitura", async ({
       },
     });
   });
-  await page.goto("/login");
+  await page.goto("/login/restricted");
   await page.getByLabel("E-mail", { exact: true }).fill("test@example.invalid");
   await page.getByLabel("Senha", { exact: true }).fill("Somente-teste-2026");
   await page.getByRole("button", { name: "Acessar plataforma" }).click();

@@ -2,13 +2,16 @@ import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
 async function login(page: Page, role: string) {
-  await page.goto("/acesso");
+  await page.goto("/");
+  await expect(page).toHaveURL(/\/login$/);
   await page
     .getByRole("button", { name: `Preencher acesso de ${role}`, exact: true })
     .click();
   await page
     .getByRole("button", { name: "Entrar na minha ação", exact: true })
     .click();
+  await expect(page).toHaveURL(/\/operacao$/);
+  await page.goto("/");
   await expect(page).toHaveURL(/\/operacao$/);
   await page
     .getByRole("link", {
@@ -86,7 +89,7 @@ for (const [role, person] of [
       .getByRole("button", { name: "Fechar campos clínicos", exact: true })
       .click();
     await page.getByRole("button", { name: "Sair", exact: true }).click();
-    await expect(page).toHaveURL(/\/acesso$/);
+    await expect(page).toHaveURL(/\/login$/);
     expect(
       (await page.request.get("/api/backend/operacao/acoes")).status(),
     ).toBe(401);
@@ -159,13 +162,13 @@ test("recepção cadastra e encaminha sem acesso clínico", async ({
     fullPage: true,
   });
   await page.getByRole("button", { name: "Sair", exact: true }).click();
-  await expect(page).toHaveURL(/\/acesso$/);
+  await expect(page).toHaveURL(/\/login$/);
 });
 
 test("Administração gerencia acesso individual com confirmação de senha", async ({
   page,
 }) => {
-  await page.goto("/login");
+  await page.goto("/login/restricted");
   await page
     .getByRole("button", {
       name: "Preencher acesso de Administração",

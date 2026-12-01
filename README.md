@@ -3,6 +3,11 @@
 Aplicação para gestão de ações institucionais, beneficiários e registro clínico segregado
 com liberação controlada. O fluxo completo de exame/documentos/etiqueta ainda não está concluído.
 
+**01/12/2026 — Entrada do Actions Map:** `/login` é o acesso principal da equipe
+das ações. O link **Acesso restrito** leva Administração e Tecnologia a
+`/login/restricted`. A raiz encaminha sessões válidas ao ambiente correspondente.
+[Rotas, permissões, verificação e reversão](docs/LOGIN_E_AUTORIZACAO.md).
+
 **01/12/2026 — Acessibilidade:** botão flutuante com preferências de visualização,
 link de salto para o conteúdo e revisão de foco, contraste, semântica e navegação
 móvel. [Uso, critérios WCAG 2.2 AA e roteiro de verificação](docs/ACESSIBILIDADE.md).
@@ -10,8 +15,7 @@ móvel. [Uso, critérios WCAG 2.2 AA e roteiro de verificação](docs/ACESSIBILI
 **13/11/2026 — Acessos da equipe, API interna 0.4.0:** contas individuais de
 oftalmologista, optometrista e recepção implementadas, com área operacional e
 restrições no backend por ação/local/atendimento. Gestão em Profissionais →
-**Acesso**, com confirmação de senha institucional, reset e revogação. No demo,
-abra **http://localhost:3000/acesso** quando iniciado na porta 3000.
+**Acesso**, com confirmação de senha institucional, reset e revogação.
 [Operação, segurança, migração 0011, testes e conferência de todo o planejamento](docs/ACESSO_OPERACIONAL_2026-11-13.md).
 `OPERATIONAL_ACCESS_ENABLED=false` permanece o padrão do código; ativação real
 exige migração e liberação próprias. **Ativação posterior autorizada em 13/11:**
@@ -87,7 +91,7 @@ disco e protegida pelo gate de privacidade. Em novos clones, obtenha esse anexo 
 canal privado. **O novo MVP não está homologado nem integralmente implementado**;
 [auditoria atual e evidências](docs/AUDITORIA_APLICACAO_E_PRINCIPIOS.md).
 
-Inclui login institucional, autorização no backend, Visão geral com indicadores, CRUD de ações com N locais da Paraíba, beneficiários cifrados, importação revisada por PDF/CSV/JSON, outbox e diagnóstico exclusivo de Tecnologia, páginas 404/erro e documentação de integração.
+Inclui login da equipe e login institucional, autorização no backend, Visão geral com indicadores, CRUD de ações com N locais da Paraíba, beneficiários cifrados, importação revisada por PDF/CSV/JSON, outbox e diagnóstico exclusivo de Tecnologia, páginas 404/erro e documentação de integração.
 
 **28/10/2026 — Cadastro e segunda via:** formulários, importação, edição e consulta privada incluem os campos gerais da ficha de referência, com CPF, telefone, datas, responsável e declaração de recebimento; graus e dados oculares são excluídos. A segunda via permite impressão A4. A página `/mapa-acoes`, sua API, navegação e dependências foram removidas por decisão posterior do responsável. [Campos, operação e resultado da complementação](docs/CADASTRO_BENEFICIARIOS_E_SEGUNDA_VIA.md) e [auditoria atual dos princípios](docs/AUDITORIA_APLICACAO_E_PRINCIPIOS.md).
 
@@ -125,11 +129,12 @@ Para iniciar os dois servidores em um terminal:
 npm.cmd run demo
 ```
 
-Abra **http://localhost:3300**. Na tela de acesso, use **Preencher acesso de
-Administração** ou **Preencher acesso de Tecnologia** e clique em **Acessar
-plataforma**. Acessos fictícios: `admin@demo.invalid` e `tecnologia@demo.invalid`;
-senha exclusiva dos exemplos: `Demonstracao-local-2026!`. Essas credenciais não
-funcionam no runtime normal.
+Abra **http://localhost:3300**. Na tela da equipe, preencha um acesso de exemplo
+e clique em **Entrar na minha ação**. Para experimentar a gestão, abra **Acesso
+restrito**, preencha o acesso de **Administração** ou **Tecnologia** e clique em
+**Acessar plataforma**. As contas institucionais fictícias são
+`admin@demo.invalid` e `tecnologia@demo.invalid`. A senha de todos os exemplos é
+`Demonstracao-local-2026!`, válida somente na demonstração.
 
 Não precisa criar `.env`, rodar `setup_local.py`, conectar à base institucional
 ou aplicar migrações para usar o demo. Use somente dados sintéticos. `Ctrl+C`
@@ -141,7 +146,7 @@ npm.cmd run demo -- --frontend-port 3301 --backend-port 8301
 ```
 
 Nesse caso, abra `http://localhost:3301`. O demo não aceita publicação ou
-sincronização externa; não é ambiente de atendimento. Em `/acesso`, os botões
+sincronização externa; não é ambiente de atendimento. Em `/login`, os botões
 **Oftalmologista**, **Optometrista** e **Recepção** preenchem os usuários
 `oftalmo.demo`, `opto.demo` e `recepcao.demo`, com a mesma senha fictícia do demo.
 Os clínicos veem somente casos designados; recepção cadastra e encaminha no seu
@@ -153,7 +158,7 @@ Na porta 3000, use:
 npm.cmd run demo -- --frontend-port 3000 --backend-port 8300
 ```
 
-Abra **http://localhost:3000/acesso** para a equipe, ou `/login` para gestão.
+Abra **http://localhost:3000/login** para a equipe ou `/login/restricted` para gestão.
 Uma única instância de desenvolvimento do demo deve estar em execução por vez.
 
 Se aparecer **Porta 8300 ocupada** ou **Porta 3300 ocupada**, use o comando com

@@ -86,8 +86,9 @@ def main() -> int:
         [node, str(next_cli), "dev", "--hostname", "127.0.0.1", "--port", str(args.frontend_port)],
     ]
     print(f"\nDEMONSTRAÇÃO LOCAL: http://localhost:{args.frontend_port}", flush=True)
+    print(f"Gestão institucional: http://localhost:{args.frontend_port}/login/restricted", flush=True)
     print("Acessos fictícios: admin@demo.invalid ou tecnologia@demo.invalid", flush=True)
-    print(f"Equipe da ação: http://localhost:{args.frontend_port}/acesso", flush=True)
+    print(f"Equipe da ação: http://localhost:{args.frontend_port}/login", flush=True)
     print("Acessos profissionais fictícios: oftalmo.demo, opto.demo e recepcao.demo", flush=True)
     print("Senha fictícia: Demonstracao-local-2026!", flush=True)
     print(

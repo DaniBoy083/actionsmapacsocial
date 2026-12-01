@@ -4,7 +4,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { fillInstitutionalLinks } from "./action-fixtures";
 
 async function login(page: Page) {
-  await page.goto("/login");
+  await page.goto("/login/restricted");
   await page
     .getByLabel("E-mail", { exact: true })
     .fill("admin@example.invalid");

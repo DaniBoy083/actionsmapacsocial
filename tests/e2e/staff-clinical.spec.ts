@@ -5,7 +5,7 @@ import { institutionalFixture } from "./action-fixtures";
 test("cadastrar profissional, atribuir local, registrar campos clínicos, consultar versão e revogar", async ({
   page,
 }, info) => {
-  await page.goto("/login");
+  await page.goto("/login/restricted");
   await page
     .getByLabel("E-mail", { exact: true })
     .fill("admin@example.invalid");

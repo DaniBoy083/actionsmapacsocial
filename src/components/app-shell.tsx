@@ -1,9 +1,8 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { useQueryClient } from "@tanstack/react-query";
 import { useMediaQuery } from "@mui/material";
 import {
   FiArrowUpRight,
@@ -17,7 +16,8 @@ import {
   FiUsers,
 } from "react-icons/fi";
 import toast from "react-hot-toast";
-import { api, errorMessage, type Session } from "@/lib/api";
+import { errorMessage, type Session } from "@/lib/api";
+import { signOut } from "@/lib/auth-client";
 import { SessionContext } from "@/components/session-context";
 
 export function AppShell({
@@ -32,8 +32,6 @@ export function AppShell({
   const collapsed = menuChoice ?? smallScreen;
   const [leaving, setLeaving] = useState(false);
   const path = usePathname();
-  const router = useRouter();
-  const queries = useQueryClient();
   const links = [
     { href: "/dashboard", label: "Visão geral", icon: FiGrid },
     { href: "/acoes", label: "Ações institucionais", icon: FiMapPin },
@@ -52,14 +50,7 @@ export function AppShell({
   async function logout() {
     setLeaving(true);
     try {
-      await api.post(
-        "/auth/logout",
-        {},
-        { headers: { "X-CSRF-Token": session.csrf_token } },
-      );
-      queries.clear();
-      router.replace("/login");
-      router.refresh();
+      await signOut("institutional", session.csrf_token);
     } catch (error) {
       toast.error(errorMessage(error));
       setLeaving(false);

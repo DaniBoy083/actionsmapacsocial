@@ -1,25 +1,15 @@
 import { Suspense } from "react";
-import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { backendUrl } from "@/lib/backend";
 import type { Session } from "@/lib/api";
+import { auth } from "@/lib/auth";
+import { readSession } from "@/lib/server-session";
 import { OperationalShell } from "@/components/operational-shell";
 
 export const instant = false;
 async function Gate({ children }: { children: React.ReactNode }) {
-  const name =
-    process.env.ACTIONS_LOCAL_DEMO === "1"
-      ? "ac_actions_demo_operational"
-      : "ac_actions_operational";
-  const token = (await cookies()).get(name);
-  if (!token) redirect("/acesso");
-  let response: Response;
+  let session: Session | null;
   try {
-    response = await fetch(`${backendUrl()}/api/v1/operacao/auth/me`, {
-      headers: { Cookie: `${name}=${token.value}` },
-      cache: "no-store",
-      signal: AbortSignal.timeout(12_000),
-    });
+    session = await readSession("operational");
   } catch {
     return (
       <main id="conteudo" tabIndex={-1} className="error-scene">
@@ -30,14 +20,7 @@ async function Gate({ children }: { children: React.ReactNode }) {
       </main>
     );
   }
-  if (
-    response.status === 401 ||
-    response.status === 403 ||
-    response.status === 503
-  )
-    redirect("/acesso");
-  if (!response.ok) throw new Error("Acesso operacional indisponível.");
-  const session: Session = await response.json();
+  if (!session) redirect(auth.operational.loginPage);
   return <OperationalShell session={session}>{children}</OperationalShell>;
 }
 export default function OperationalLayout({
