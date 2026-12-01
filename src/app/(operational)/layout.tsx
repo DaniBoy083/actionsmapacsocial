@@ -22,7 +22,7 @@ async function Gate({ children }: { children: React.ReactNode }) {
     });
   } catch {
     return (
-      <main id="conteudo" className="error-scene">
+      <main id="conteudo" tabIndex={-1} className="error-scene">
         <div className="error-card">
           <h1>API indisponível</h1>
           <p>Recarregue a página após restabelecer a conexão.</p>
@@ -48,7 +48,7 @@ export default function OperationalLayout({
   return (
     <Suspense
       fallback={
-        <main id="conteudo" className="error-scene" aria-busy="true">
+        <main id="conteudo" tabIndex={-1} className="error-scene" aria-busy="true">
           Verificando acesso…
         </main>
       }

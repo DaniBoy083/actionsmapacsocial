@@ -207,7 +207,12 @@ export function ActionsList() {
               </Button>
             </div>
           ) : (
-            <div className="table-scroll">
+            <div
+              className="table-scroll"
+              role="region"
+              tabIndex={0}
+              aria-label="Ações institucionais"
+            >
               <table className="data-table">
                 <thead>
                   <tr>

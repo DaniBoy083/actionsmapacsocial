@@ -48,8 +48,12 @@ A estética combina uma base neutra com acentos quentes e reforços de urgência
 
 - O vermelho deve ser a cor de ação principal, mas não deve dominar toda a tela.
 - Fundo geral deve permanecer claro e limpo, com contraste elevado para texto.
-- Campos de filtro e seleção devem usar fundos em `#fff8f9` com borda em `#ef163624`.
+- Campos de filtro e seleção devem usar fundos em `#fff8f9` com borda de controle
+  em `#9b6470`. Reserve `#ef163624` para separadores decorativos.
 - Alertas e estados importantes podem usar o amarelo suave com texto em marrom escuro.
+
+Para novas interfaces, valide foco visível, contraste e ampliação com o tema
+padrão e com as preferências do painel. [Requisitos de acessibilidade](ACESSIBILIDADE.md).
 
 ---
 

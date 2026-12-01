@@ -3,6 +3,10 @@
 Aplicação para gestão de ações institucionais, beneficiários e registro clínico segregado
 com liberação controlada. O fluxo completo de exame/documentos/etiqueta ainda não está concluído.
 
+**01/12/2026 — Acessibilidade:** botão flutuante com preferências de visualização,
+link de salto para o conteúdo e revisão de foco, contraste, semântica e navegação
+móvel. [Uso, critérios WCAG 2.2 AA e roteiro de verificação](docs/ACESSIBILIDADE.md).
+
 **13/11/2026 — Acessos da equipe, API interna 0.4.0:** contas individuais de
 oftalmologista, optometrista e recepção implementadas, com área operacional e
 restrições no backend por ação/local/atendimento. Gestão em Profissionais →
@@ -234,6 +238,7 @@ A API local oferece documentação em **http://127.0.0.1:8000/docs**. O diagnós
 
 ## Documentação
 
+- [Acessibilidade, requisitos da interface e homologação](docs/ACESSIBILIDADE.md)
 - [AC-Core: diagnóstico, dependências, aceite e rollback](docs/AC_CORE_PENDING_IMPLEMENTATIONS.md)
 - [Novos metadados: tarefas nas consumidoras, contratos e implantação das APIs](docs/INTEGRACAO_NOVOS_METADADOS_E_CONSUMIDORES.md)
 - [Descoberta da ficha e auditoria da Fase 0 — 30/10](docs/FASE_0_DESCOBERTA_2026-10-30.md)

@@ -1,6 +1,36 @@
 # Auditoria técnica da aplicação e princípios
 
-## Revisão atual — acesso operacional, 13/11/2026
+## Revisão de 01/12/2026
+
+A etapa de acessibilidade acrescenta preferências de visualização, foco por
+teclado, adaptação em telas estreitas e inspeção automatizada dos fluxos
+existentes. [Escopo, critérios WCAG 2.2 AA, testes e reversão](ACESSIBILIDADE.md).
+
+O build sinalizou a versão `16.4.3` do Next.js. A dependência e a configuração
+de lint foram atualizadas para `16.4.6`, versão estável da mesma série que
+incorpora a correção de segurança de novembro. Em 01/12/2026, `npm audit --omit=dev`
+registrou zero vulnerabilidades conhecidas nas dependências de produção.
+A atualização tem commit próprio para permitir a reversão independente da
+interface. [Aviso do Next.js](https://nextjs.org/blog/november-2026-security-release).
+
+| Princípio do `AGENTS.md` e do plano 2.1 | Situação e aceite pendente |
+| --- | --- |
+| Cadastro de ações e parcerias | O cadastro cobre período, IBGE, locais, metadados institucionais, vínculos e logos opcionais. Falta aprovar o uso das marcas e a propagação para a ficha clínica final e a etiqueta. |
+| Acesso e separação de funções | Existem login institucional e contas operacionais individuais, restrições por ação/local/caso e rotas técnicas exclusivas de Tecnologia. Provisão e atribuições reais, habilitação clínica e aceite do fluxo são responsabilidade institucional. |
+| Fidelidade à ficha original | O arquivo `docs/references/FICHA MELHOR VISÃO PARA ANALISTA.xlsx` confere com o hash registrado na descoberta. A matriz orienta a aprovação do modelo, dos campos e da finalidade e a validação profissional. [Fase 0](FASE_0_DESCOBERTA_2026-10-30.md). |
+| Emissão e entrega | Há segunda via do cadastro geral. Faltam conclusão clínica, ficha autorizada para impressão, etiqueta de laboratório, impressão conjunta e rastreio de emissões, reimpressões e entregas. O aceite inclui papel e etiquetadora reais. |
+| Analytics interno | Há filtros institucionais e territoriais, participações e cadastros distintos. Faltam reconciliação de pessoas únicas entre ações, contagens de ficha, etiqueta e entrega e indicadores clínicos aprovados. |
+| Integrações e publicação | O Actions Map exporta agregados no contrato 1.1 para a Agenda, com outbox e ACK. Faltam contrato coordenado para os novos metadados, homologação de ponta a ponta da Agenda à Plataforma e ao Portal, e mapa/ranking com critérios públicos e sem duplicidades. |
+| Privacidade e operação | O código mantém segregação e controles de acesso, com testes sintéticos e evidência histórica de restauração. Faltam os aceites institucionais de retenção, finalidade e restauração para o piloto integral. |
+| Acessibilidade | O frontend usa WCAG 2.2 AA como meta. A homologação com leitores de tela, diferentes navegadores e todos os processos completos permanece pendente. |
+| Assinatura digital e gov.br | Permanecem em standby no plano 2.1. O fluxo físico requer validação pelo responsável clínico e institucional. |
+
+A conformidade global permanece **parcial**. O próximo marco funcional é o
+aceite da ficha clínica, da etiqueta e do fluxo físico para liberar a fase de
+implementação desses artefatos. A homologação de acessibilidade e a coordenação
+dos contratos com os consumidores também permanecem abertas.
+
+## Histórico — acesso operacional, 13/11/2026
 
 [Implementação, permissões, testes, migração/rollback e matriz de todo o planejamento](ACESSO_OPERACIONAL_2026-11-13.md).
 A lacuna de contas individuais/área da equipe foi corrigida: recepção, oftalmo e

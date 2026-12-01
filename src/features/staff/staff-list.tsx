@@ -173,7 +173,12 @@ export function StaffList() {
             {!query.data.items.length ? (
               <p>Nenhum profissional encontrado.</p>
             ) : (
-              <div className="table-scroll">
+              <div
+                className="table-scroll"
+                role="region"
+                tabIndex={0}
+                aria-label="Profissionais cadastrados"
+              >
                 <table className="data-table">
                   <caption className="sr-only">
                     Cadastro administrativo de profissionais

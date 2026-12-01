@@ -53,7 +53,7 @@ export default function LoginPage() {
     }
   }
   return (
-    <main id="conteudo" className="login-scene">
+    <main id="conteudo" tabIndex={-1} className="login-scene">
       <div className="login-stack">
         <div className="eyebrow">
           {demo ? "Demonstração local" : "Acesso institucional"} | AC Actions

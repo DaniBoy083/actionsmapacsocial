@@ -534,7 +534,12 @@ export function ImportWizard() {
                       Ação: <strong>{destinationAction?.nome}</strong>. Confira
                       a correspondência e possíveis duplicidades.
                     </p>
-                    <div className="table-scroll">
+                    <div
+                      className="table-scroll"
+                      role="region"
+                      tabIndex={0}
+                      aria-label="Registros da prévia de importação"
+                    >
                       <table className="data-table">
                         <caption className="sr-only">
                           Registros selecionados para importação

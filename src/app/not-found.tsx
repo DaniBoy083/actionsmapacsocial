@@ -1,7 +1,7 @@
 import Link from "next/link";
 export default function NotFound() {
   return (
-    <main id="conteudo" className="error-scene">
+    <main id="conteudo" tabIndex={-1} className="error-scene">
       <section className="error-card">
         <div className="eyebrow">AC Actions Map</div>
         <div className="error-code">404</div>

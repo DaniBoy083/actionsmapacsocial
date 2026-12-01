@@ -8,7 +8,7 @@ export default function ErrorPage({
   retry: () => void;
 }) {
   return (
-    <main id="conteudo" className="error-scene">
+    <main id="conteudo" tabIndex={-1} className="error-scene">
       <section className="error-card" role="alert">
         <div className="eyebrow">AC Actions Map</div>
         <div className="error-code">!</div>

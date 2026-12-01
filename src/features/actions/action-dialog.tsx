@@ -203,7 +203,7 @@ export function ActionDialog({
               {...register("resumo_publico")}
               helperText="Sem nomes de beneficiários, documentos ou informações privadas. Não publica automaticamente."
             />
-            <h2 style={{ fontSize: 18, margin: 0 }}>Locais de realização</h2>
+            <h2 style={{ fontSize: "1.125rem", margin: 0 }}>Locais de realização</h2>
             {municipalities.isError && (
               <Alert severity="error">
                 Não foi possível carregar os municípios.{" "}

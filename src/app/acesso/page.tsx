@@ -45,7 +45,7 @@ export default function OperationalLogin() {
     }
   }
   return (
-    <main id="conteudo" className="login-scene">
+    <main id="conteudo" tabIndex={-1} className="login-scene">
       <div className="login-stack">
         <section
           className="login-card"

@@ -2,7 +2,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useMediaQuery } from "@mui/material";
 import {
@@ -31,7 +31,6 @@ export function AppShell({
   const [menuChoice, setCollapsed] = useState<boolean | null>(null);
   const collapsed = menuChoice ?? smallScreen;
   const [leaving, setLeaving] = useState(false);
-  const sidebar = useRef<HTMLElement>(null);
   const path = usePathname();
   const router = useRouter();
   const queries = useQueryClient();
@@ -50,19 +49,6 @@ export function AppShell({
         ]
       : []),
   ];
-  useEffect(() => {
-    const footer = document.querySelector(".institutional-footer");
-    const observer = new IntersectionObserver(
-      ([entry]) =>
-        sidebar.current?.style.setProperty(
-          "--panel-footer-overlap",
-          `${entry.isIntersecting ? entry.intersectionRect.height : 0}px`,
-        ),
-      { threshold: [0, 0.25, 0.5, 0.75, 1] },
-    );
-    if (footer) observer.observe(footer);
-    return () => observer.disconnect();
-  }, []);
   async function logout() {
     setLeaving(true);
     try {
@@ -87,7 +73,6 @@ export function AppShell({
     <SessionContext value={session}>
       <div className={`app-frame ${collapsed ? "is-collapsed" : ""}`}>
         <aside
-          ref={sidebar}
           className={`sidebar ${collapsed ? "collapsed" : ""}`}
           aria-label="Navegação principal"
         >
@@ -109,15 +94,25 @@ export function AppShell({
               </>
             )}
             <button
+              type="button"
               className="sidebar-toggle"
               aria-label={collapsed ? "Expandir menu" : "Recolher menu"}
               aria-expanded={!collapsed}
+              aria-controls="app-modules"
               onClick={() => setCollapsed(!collapsed)}
             >
-              {collapsed ? <FiMenu /> : <FiChevronLeft />}
+              {collapsed ? (
+                <FiMenu aria-hidden="true" />
+              ) : (
+                <FiChevronLeft aria-hidden="true" />
+              )}
             </button>
           </div>
-          <nav className="sidebar-nav">
+          <nav
+            id="app-modules"
+            aria-label="Módulos do sistema"
+            className="sidebar-nav"
+          >
             <p className="eyebrow hide-collapsed">Módulos do sistema</p>
             {links.map((item) => (
               <Link
@@ -136,7 +131,7 @@ export function AppShell({
                   if (window.innerWidth < 640) setCollapsed(true);
                 }}
               >
-                <item.icon />
+                <item.icon aria-hidden="true" />
                 <span className="hide-collapsed">{item.label}</span>
               </Link>
             ))}
@@ -162,26 +157,29 @@ export function AppShell({
                 href={agenda}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Abrir Agenda Digital"
+                aria-label="Abrir Agenda Digital (nova aba)"
+                title="Abrir Agenda Digital (nova aba)"
               >
-                <FiArrowUpRight />
+                <FiArrowUpRight aria-hidden="true" />
                 <span className="hide-collapsed">Agenda Digital</span>
               </a>
             )}
             <button
               className="nav-item"
+              type="button"
               onClick={logout}
               disabled={leaving}
               aria-label="Sair"
+              title="Sair"
             >
-              <FiLogOut />
+              <FiLogOut aria-hidden="true" />
               <span className="hide-collapsed">
                 {leaving ? "Saindo…" : "Sair"}
               </span>
             </button>
           </div>
         </aside>
-        <main id="conteudo" className="main-area">
+        <main id="conteudo" tabIndex={-1} className="main-area">
           <header className="topbar">
             <span className="eyebrow">AC Social / Gestão de ações</span>
             <span className="muted">Acesso restrito</span>

@@ -156,7 +156,12 @@ export function ActionAssignments({ action }: { action: Action }) {
           {!assignments.data.items.length ? (
             <p>Nenhum profissional atribuído.</p>
           ) : (
-            <div className="table-scroll">
+            <div
+              className="table-scroll"
+              role="region"
+              tabIndex={0}
+              aria-label="Equipe vinculada à ação"
+            >
               <table className="data-table">
                 <caption className="sr-only">
                   Profissionais e escopo de locais da ação

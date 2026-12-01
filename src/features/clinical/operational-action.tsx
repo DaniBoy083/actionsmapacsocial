@@ -242,7 +242,12 @@ export function OperationalAction({ id }: { id: string }) {
                   : "Nenhum atendimento designado. Aguarde o encaminhamento da recepção."}
               </p>
             )}
-            <div className="table-scroll">
+            <div
+              className="table-scroll"
+              role="region"
+              tabIndex={0}
+              aria-label="Atendimentos da ação"
+            >
               <table className="data-table">
                 <caption className="sr-only">
                   Atendimentos permitidos para este profissional

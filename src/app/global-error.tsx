@@ -1,4 +1,7 @@
 "use client";
+import { AccessibilityControls } from "@/components/accessibility-controls";
+import "./globals.css";
+import "./accessibility.css";
 export default function GlobalError({
   retry,
 }: {
@@ -15,15 +18,15 @@ export default function GlobalError({
           margin: 0,
           padding: 32,
           background: "#fff8f9",
-          color: "#65111f",
           fontFamily: "Arial, sans-serif",
         }}
       >
         <main
+          id="conteudo"
           style={{
             maxWidth: 560,
             margin: "12vh auto",
-            padding: 32,
+            padding: "clamp(1rem, 5vw, 2rem)",
             background: "white",
             borderRadius: 20,
           }}
@@ -40,6 +43,7 @@ export default function GlobalError({
               padding: "14px 22px",
               borderRadius: 12,
               cursor: "pointer",
+              font: "inherit",
             }}
           >
             Tentar novamente
@@ -48,6 +52,7 @@ export default function GlobalError({
             <a href="/login">Voltar ao acesso institucional</a>
           </p>
         </main>
+        <AccessibilityControls />
       </body>
     </html>
   );

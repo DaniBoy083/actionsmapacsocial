@@ -44,7 +44,7 @@ export function OperationalShell({
   }
   return (
     <SessionContext value={session}>
-      <main id="conteudo" className="operational-area">
+      <main id="conteudo" tabIndex={-1} className="operational-area">
         <header className="operational-header">
           <div className="operational-brand">
             <Image
